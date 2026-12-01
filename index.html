@@ -3,106 +3,172 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a0e">
-<title>NEXORA AI - Your Intelligence Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>NEXORA AI | Intelligence Hub</title>
 
 <style>
+:root{
+ --bg:#090a0f;
+ --panel:#14151d;
+ --border:#292a36;
+ --purple:#9879f5;
+ --text:#f5f4fa;
+ --muted:#9695a4;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#090a0e;color:#f5f5f7;
- font-family:Arial,sans-serif;min-height:100vh;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
 }
 button,textarea{font:inherit}
 button{cursor:pointer}
 .app{display:flex;min-height:100vh}
 .sidebar{
- width:250px;background:#111219;padding:22px 15px;
- border-right:1px solid #292a32;
- display:flex;flex-direction:column;flex-shrink:0;
+ width:250px;background:#101119;
+ border-right:1px solid var(--border);
+ padding:22px 15px;
+ display:flex;flex-direction:column;
+ flex-shrink:0;
 }
-.brand{font-size:20px;font-weight:800;padding:10px 5px 35px}
-.brand span{color:#a28aff}
+.brand{
+ font-size:22px;font-weight:800;
+ padding:12px 8px 35px;
+}
+.brand span{color:var(--purple)}
 .new{
- width:100%;padding:13px;background:#242330;
+ padding:13px;background:#24232f;
  color:white;border:1px solid #393746;
- border-radius:10px;text-align:left;margin-bottom:30px
+ border-radius:10px;text-align:left;
 }
-.label{font-size:10px;color:#777987;letter-spacing:2px;padding:10px}
+.section{
+ font-size:10px;letter-spacing:2px;
+ color:var(--muted);padding:25px 10px 10px;
+}
 .nav{
- display:block;width:100%;padding:13px 12px;
- text-align:left;background:transparent;color:#aaa;
- border:0;border-radius:9px;margin:3px 0
+ display:block;width:100%;padding:13px;
+ background:transparent;color:#aaa;
+ border:0;border-radius:9px;
+ text-align:left;margin:3px 0;
 }
-.nav.active,.nav:hover{background:#282536;color:white}
-.account{margin-top:auto;border-top:1px solid #30303a;padding:20px 5px;color:#aaa;font-size:13px}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.nav:hover,.nav.active{
+ background:#292536;color:white;
+}
+.account{
+ margin-top:auto;border-top:1px solid var(--border);
+ padding:20px 8px;color:var(--muted);
+ font-size:13px;
+}
+.main{
+ flex:1;min-width:0;
+ display:flex;flex-direction:column;
+}
 .top{
- height:65px;border-bottom:1px solid #292a32;
- display:flex;align-items:center;justify-content:space-between;padding:0 20px
+ height:65px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;
+ justify-content:space-between;padding:0 20px;
 }
-.top button{background:#242330;color:white;border:0;border-radius:8px;padding:9px 12px}
-.status{font-size:12px;color:#aaa}
+.top button{
+ background:#24232f;color:white;
+ border:0;border-radius:8px;padding:10px;
+}
+.status{font-size:12px;color:var(--muted)}
 .content{
- flex:1;display:flex;flex-direction:column;align-items:center;
- justify-content:center;padding:30px 18px
+ flex:1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:35px 18px;
 }
-.welcome{text-align:center;width:100%;max-width:650px}
+.welcome{
+ width:100%;max-width:650px;text-align:center;
+}
 .logo{
- width:65px;height:65px;border-radius:20px;
- display:grid;place-items:center;margin:0 auto 25px;
- font-size:35px;font-weight:bold;
- background:linear-gradient(135deg,#aa91ff,#5140a8)
+ width:70px;height:70px;margin:0 auto 25px;
+ border-radius:21px;display:grid;place-items:center;
+ font-size:37px;font-weight:bold;
+ background:linear-gradient(135deg,#b39aff,#6245bc);
 }
-.tag{font-size:10px;letter-spacing:3px;color:#a28aff;font-weight:bold}
-h1{font-size:clamp(35px,7vw,55px);line-height:1.15;letter-spacing:-2px}
-h1 span{color:#a28aff}
-.subtitle{color:#999;font-size:14px;line-height:1.7}
+.tag{
+ color:#a68cff;font-size:11px;
+ letter-spacing:4px;font-weight:bold;
+}
+h1{
+ font-size:clamp(36px,7vw,55px);
+ line-height:1.15;letter-spacing:-2px;
+}
+h1 span{color:#a58aff}
+.subtitle{
+ color:var(--muted);line-height:1.8;
+ font-size:14px;
+}
 .cards{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:35px
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:35px;
 }
 .card{
- background:#15161e;border:1px solid #30313b;
- color:#ddd;border-radius:12px;padding:17px;
- text-align:left;font-size:13px
+ background:var(--panel);border:1px solid var(--border);
+ color:#ddd;border-radius:12px;
+ padding:18px;text-align:left;font-size:13px;
 }
-.card:hover{border-color:#9078ee}
+.card:hover{border-color:var(--purple)}
 .chat{
- width:100%;max-width:760px;margin:0 auto;
+ width:100%;max-width:760px;margin:auto;
 }
-.message{display:flex;gap:12px;margin:20px 0;line-height:1.6}
+.message{
+ display:flex;gap:12px;margin:22px 0;
+ line-height:1.7;
+}
 .avatar{
- width:33px;height:33px;flex-shrink:0;
- border-radius:10px;background:#342b50;
- display:grid;place-items:center;color:#c8baff
+ width:35px;height:35px;flex-shrink:0;
+ border-radius:11px;background:#302747;
+ display:grid;place-items:center;color:#c7b4ff;
 }
-.bubble{font-size:14px;color:#ddd;white-space:pre-wrap}
-.input-area{width:100%;max-width:760px;padding:15px 18px}
+.bubble{
+ flex:1;min-width:0;
+ color:#e6e4ec;font-size:14px;
+ overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.bubble p{margin:7px 0}
+.bubble strong{color:white}
+.input-area{
+ width:100%;max-width:800px;
+ padding:15px 18px;
+}
 .input-box{
  background:#171820;border:1px solid #393944;
- border-radius:17px;padding:15px
+ border-radius:17px;padding:15px;
 }
 textarea{
- width:100%;background:transparent;border:0;outline:0;
- resize:none;color:white;min-height:55px;font-size:15px
+ width:100%;background:transparent;
+ border:0;outline:0;resize:none;
+ color:white;min-height:60px;font-size:15px;
 }
 textarea::placeholder{color:#777}
-.controls{display:flex;justify-content:space-between;align-items:center}
+.controls{
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
 .controls small{color:#888;font-size:11px}
 .send{
- background:#9078ee;color:white;border:0;
- border-radius:9px;width:38px;height:36px;font-size:20px
+ background:var(--purple);color:white;
+ border:0;border-radius:10px;
+ width:40px;height:38px;font-size:21px;
 }
-.footer{text-align:center;color:#666;font-size:10px;margin:12px}
+.send:disabled{opacity:.5}
+.footer{
+ text-align:center;color:#666;
+ font-size:10px;margin:12px;
+}
 .hidden{display:none!important}
 .menu{display:none}
 @media(max-width:650px){
  .sidebar{
-  position:fixed;z-index:5;left:-260px;top:0;bottom:0;
-  transition:.2s
+  position:fixed;z-index:10;
+  left:-260px;top:0;bottom:0;
+  transition:left .2s;
  }
  .sidebar.open{left:0}
- .menu{display:inline-block}
+ .menu{display:block}
  .cards{grid-template-columns:1fr}
  .content{padding:25px 18px}
  .top{padding:0 12px}
@@ -115,8 +181,12 @@ textarea::placeholder{color:#777}
 
 <aside class="sidebar" id="sidebar">
  <div class="brand">✳ NEXORA <span>AI</span></div>
- <button class="new" onclick="newChat()">＋ New conversation</button>
- <div class="label">WORKSPACE</div>
+
+ <button class="new" onclick="newChat()">
+ ＋ New conversation
+ </button>
+
+ <div class="section">WORKSPACE</div>
 
  <button class="nav active" onclick="switchTool('AI Chat',this)">◉ AI Chat</button>
  <button class="nav" onclick="switchTool('Image Studio',this)">▧ Image Studio</button>
@@ -126,130 +196,265 @@ textarea::placeholder{color:#777}
  <button class="nav" onclick="switchTool('Voice AI',this)">◖ Voice AI</button>
  <button class="nav" onclick="switchTool('Settings',this)">⚙ Settings</button>
 
- <div class="account">◉ My Workspace<br><br>Free Version</div>
+ <div class="account">
+  ✳ My Workspace<br><br>
+  NEXORA AI Version 1.1<br>
+  Free Edition
+ </div>
 </aside>
 
 <main class="main">
- <header class="top">
-  <button class="menu" onclick="toggleMenu()">☰</button>
-  <span class="status" id="current">✳ AI Workspace</span>
-  <span class="status">● Online</span>
- </header>
 
- <section class="content">
-  <div class="welcome" id="welcome">
-   <div class="logo">N</div>
-   <div class="tag">YOUR INTELLIGENCE HUB</div>
-   <h1>What can I help<br><span>you with today?</span></h1>
-   <p class="subtitle">One workspace. Multiple AI tools.<br>Welcome to NEXORA AI.</p>
+<header class="top">
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <span class="status" id="current">✳ AI Workspace</span>
+ <span class="status">● Online</span>
+</header>
 
-   <div class="cards">
-    <button class="card" onclick="suggest('Explain something difficult')">✦ Explain something difficult</button>
-    <button class="card" onclick="suggest('Help me create a website')">✦ Help me create a website</button>
-    <button class="card" onclick="suggest('Give me creative ideas')">✦ Give me creative ideas</button>
-    <button class="card" onclick="suggest('Write a professional email')">✦ Write a professional email</button>
-   </div>
+<section class="content">
+
+<div class="welcome" id="welcome">
+ <div class="logo">N</div>
+ <div class="tag">YOUR INTELLIGENCE HUB</div>
+
+ <h1>What can I help<br><span>you with today?</span></h1>
+
+ <p class="subtitle">
+ One workspace. Multiple AI tools.<br>
+ Welcome to NEXORA AI.
+ </p>
+
+ <div class="cards">
+  <button class="card" onclick="suggest('Explain something difficult')">
+   ✦ Explain something difficult
+  </button>
+
+  <button class="card" onclick="suggest('Help me create a website')">
+   ✦ Help me create a website
+  </button>
+
+  <button class="card" onclick="suggest('Give me creative ideas')">
+   ✦ Give me creative ideas
+  </button>
+
+  <button class="card" onclick="suggest('Write a professional email')">
+   ✦ Write a professional email
+  </button>
+ </div>
+</div>
+
+<div class="chat hidden" id="chat"></div>
+
+</section>
+
+<section class="input-area">
+ <div class="input-box">
+
+  <textarea id="prompt"
+   placeholder="Message NEXORA AI..."
+   rows="2"></textarea>
+
+  <div class="controls">
+   <small>✦ Your AI workspace</small>
+   <button class="send" id="sendButton"
+    onclick="sendMessage()">↑</button>
   </div>
 
-  <div class="chat hidden" id="chat"></div>
- </section>
+ </div>
 
- <section class="input-area">
-  <div class="input-box">
-   <textarea id="prompt" placeholder="Message NEXORA AI..." rows="2"></textarea>
-   <div class="controls">
-    <small>✦ Your AI workspace</small>
-    <button class="send" onclick="sendMessage()">↑</button>
-   </div>
-  </div>
-  <div class="footer">NEXORA AI may make mistakes. Verify important information.</div>
- </section>
+ <div class="footer">
+  NEXORA AI can make mistakes. Verify important information.
+ </div>
+</section>
+
 </main>
 </div>
 
 <script>
-let currentTool="AI Chat";
 
+// BACKEND CONNECTION
+const API_URL =
+"https://nexora-ai-api.jannfostercdamance.workers.dev/chat";
+
+let conversationHistory = [];
+let currentTool = "AI Chat";
+let isSending = false;
+
+// MOBILE MENU
 function toggleMenu(){
  document.getElementById("sidebar").classList.toggle("open");
 }
 
+// NEW CONVERSATION
 function newChat(){
- document.getElementById("chat").innerHTML="";
+ conversationHistory = [];
+
+ document.getElementById("chat").innerHTML = "";
  document.getElementById("chat").classList.add("hidden");
  document.getElementById("welcome").classList.remove("hidden");
- document.getElementById("prompt").value="";
+ document.getElementById("prompt").value = "";
+
+ document.getElementById("sidebar").classList.remove("open");
 }
 
+// TOOL NAVIGATION
 function switchTool(tool,button){
- currentTool=tool;
- document.getElementById("current").textContent="✳ "+tool;
- document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+ currentTool = tool;
+
+ document.querySelectorAll(".nav").forEach(b=>{
+  b.classList.remove("active");
+ });
+
  button.classList.add("active");
- document.getElementById("sidebar").classList.remove("open");
+
+ document.getElementById("current").textContent =
+ "✳ " + tool;
+
  newChat();
 
- if(tool!=="AI Chat"){
-  document.getElementById("welcome").classList.remove("hidden");
-  document.querySelector("h1").innerHTML=tool+"<br><span>Coming soon</span>";
-  document.querySelector(".subtitle").textContent=
-   "This NEXORA AI feature will be added in a future update.";
+ const heading = document.querySelector("h1");
+ const subtitle = document.querySelector(".subtitle");
+
+ if(tool !== "AI Chat"){
+  heading.innerHTML = tool + "<br><span>Coming soon</span>";
+  subtitle.textContent =
+   "This feature is planned for a future NEXORA update.";
  }else{
-  document.querySelector("h1").innerHTML=
+  heading.innerHTML =
    "What can I help<br><span>you with today?</span>";
-  document.querySelector(".subtitle").innerHTML=
+
+  subtitle.innerHTML =
    "One workspace. Multiple AI tools.<br>Welcome to NEXORA AI.";
  }
 }
 
+// SUGGESTIONS
 function suggest(text){
- document.getElementById("prompt").value=text;
+ document.getElementById("prompt").value = text;
  document.getElementById("prompt").focus();
 }
 
+// DISPLAY MESSAGES SAFELY
 function addMessage(role,text){
- const chat=document.getElementById("chat");
- const row=document.createElement("div");
- row.className="message";
+ const chat = document.getElementById("chat");
 
- const avatar=document.createElement("div");
- avatar.className="avatar";
- avatar.textContent=role==="You"?"N":"✳";
+ const row = document.createElement("div");
+ row.className = "message";
 
- const bubble=document.createElement("div");
- bubble.className="bubble";
- const name=document.createElement("b");
- name.textContent=role;
- const content=document.createElement("p");
- content.textContent=text;
+ const avatar = document.createElement("div");
+ avatar.className = "avatar";
+ avatar.textContent = role === "You" ? "N" : "✳";
+
+ const bubble = document.createElement("div");
+ bubble.className = "bubble";
+
+ const name = document.createElement("strong");
+ name.textContent = role;
+
+ const content = document.createElement("p");
+ content.textContent = text;
 
  bubble.append(name,content);
  row.append(avatar,bubble);
+
  chat.appendChild(row);
+
+ row.scrollIntoView({
+  behavior:"smooth",
+  block:"end"
+ });
 }
 
-function sendMessage(){
- const input=document.getElementById("prompt");
- const text=input.value.trim();
- if(!text)return;
+// SEND MESSAGE TO GEMINI
+async function sendMessage(){
+
+ if(isSending) return;
+
+ const input = document.getElementById("prompt");
+ const sendButton = document.getElementById("sendButton");
+
+ const text = input.value.trim();
+
+ if(!text) return;
+
+ if(currentTool !== "AI Chat"){
+  addMessage("NEXORA AI",
+   "This feature is coming soon. Please select AI Chat.");
+  return;
+ }
 
  document.getElementById("welcome").classList.add("hidden");
  document.getElementById("chat").classList.remove("hidden");
 
  addMessage("You",text);
- addMessage("NEXORA AI",
- "Your message was received! The interface is working. The real AI engine will be connected in our next development phase.");
 
- input.value="";
+ input.value = "";
+ isSending = true;
+
+ sendButton.disabled = true;
+ sendButton.textContent = "...";
+
+ try{
+
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    message:text,
+    history:conversationHistory
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "AI connection failed.");
+  }
+
+  if(!data.reply){
+   throw new Error("The AI returned an empty response.");
+  }
+
+  addMessage("NEXORA AI",data.reply);
+
+  conversationHistory.push(
+   {role:"user",text:text},
+   {role:"model",text:data.reply}
+  );
+
+  if(conversationHistory.length > 20){
+   conversationHistory = conversationHistory.slice(-20);
+  }
+
+ }catch(error){
+
+  addMessage(
+   "NEXORA AI",
+   "Connection error: " + error.message
+  );
+
+ }finally{
+
+  isSending = false;
+  sendButton.disabled = false;
+  sendButton.textContent = "↑";
+
+ }
 }
 
-document.getElementById("prompt").addEventListener("keydown",function(e){
- if(e.key==="Enter"&&!e.shiftKey){
+// ENTER TO SEND
+document.getElementById("prompt")
+.addEventListener("keydown",function(e){
+
+ if(e.key === "Enter" && !e.shiftKey){
   e.preventDefault();
   sendMessage();
  }
+
 });
+
 </script>
 </body>
-  </html>
-  
+</html>
