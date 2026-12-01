@@ -161,6 +161,7 @@ textarea::placeholder{color:#777}
 }
 .hidden{display:none!important}
 .menu{display:none}
+
 @media(max-width:650px){
  .sidebar{
   position:fixed;z-index:10;
@@ -198,7 +199,7 @@ textarea::placeholder{color:#777}
 
  <div class="account">
   ✳ My Workspace<br><br>
-  NEXORA AI Version 1.1<br>
+  NEXORA AI Version 1.2<br>
   Free Edition
  </div>
 </aside>
@@ -272,33 +273,126 @@ textarea::placeholder{color:#777}
 
 <script>
 
-// BACKEND CONNECTION
+// =====================================
+// NEXORA AI CONFIGURATION
+// =====================================
+
 const API_URL =
 "https://nexora-ai-api.jannfostercdamance.workers.dev/chat";
+
+const STORAGE_KEY = "nexora_conversation_v2";
 
 let conversationHistory = [];
 let currentTool = "AI Chat";
 let isSending = false;
 
-// MOBILE MENU
-function toggleMenu(){
- document.getElementById("sidebar").classList.toggle("open");
+// =====================================
+// SAVE CONVERSATION
+// =====================================
+
+function saveConversation(){
+ try{
+  localStorage.setItem(
+   STORAGE_KEY,
+   JSON.stringify(conversationHistory)
+  );
+ }catch(error){
+  console.warn("Conversation could not be saved.",error);
+ }
 }
 
+// =====================================
+// LOAD PREVIOUS CONVERSATION
+// =====================================
+
+function loadConversation(){
+
+ try{
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if(!saved) return;
+
+  const history = JSON.parse(saved);
+
+  if(!Array.isArray(history)) return;
+
+  conversationHistory = history
+   .filter(item =>
+    item &&
+    ["user","model"].includes(item.role) &&
+    typeof item.text === "string"
+   )
+   .slice(-20);
+
+  if(conversationHistory.length > 0){
+
+   document.getElementById("welcome")
+    .classList.add("hidden");
+
+   document.getElementById("chat")
+    .classList.remove("hidden");
+
+   conversationHistory.forEach(item=>{
+    addMessage(
+     item.role === "user" ? "You" : "NEXORA AI",
+     item.text
+    );
+   });
+  }
+
+ }catch(error){
+  console.warn("Could not load conversation.",error);
+  conversationHistory = [];
+ }
+}
+
+// =====================================
+// MOBILE MENU
+// =====================================
+
+function toggleMenu(){
+ document.getElementById("sidebar")
+  .classList.toggle("open");
+}
+
+// =====================================
 // NEW CONVERSATION
+// =====================================
+
 function newChat(){
+
+ if(isSending) return;
+
  conversationHistory = [];
 
+ try{
+  localStorage.removeItem(STORAGE_KEY);
+ }catch(error){
+  console.warn("Storage unavailable.");
+ }
+
  document.getElementById("chat").innerHTML = "";
- document.getElementById("chat").classList.add("hidden");
- document.getElementById("welcome").classList.remove("hidden");
+
+ document.getElementById("chat")
+  .classList.add("hidden");
+
+ document.getElementById("welcome")
+  .classList.remove("hidden");
+
  document.getElementById("prompt").value = "";
 
- document.getElementById("sidebar").classList.remove("open");
+ document.getElementById("sidebar")
+  .classList.remove("open");
 }
 
+// =====================================
 // TOOL NAVIGATION
+// =====================================
+
 function switchTool(tool,button){
+
+ if(isSending) return;
+
  currentTool = tool;
 
  document.querySelectorAll(".nav").forEach(b=>{
@@ -316,10 +410,15 @@ function switchTool(tool,button){
  const subtitle = document.querySelector(".subtitle");
 
  if(tool !== "AI Chat"){
-  heading.innerHTML = tool + "<br><span>Coming soon</span>";
+
+  heading.innerHTML =
+   tool + "<br><span>Coming soon</span>";
+
   subtitle.textContent =
    "This feature is planned for a future NEXORA update.";
+
  }else{
+
   heading.innerHTML =
    "What can I help<br><span>you with today?</span>";
 
@@ -328,14 +427,23 @@ function switchTool(tool,button){
  }
 }
 
+// =====================================
 // SUGGESTIONS
+// =====================================
+
 function suggest(text){
+
  document.getElementById("prompt").value = text;
+
  document.getElementById("prompt").focus();
 }
 
+// =====================================
 // DISPLAY MESSAGES SAFELY
+// =====================================
+
 function addMessage(role,text){
+
  const chat = document.getElementById("chat");
 
  const row = document.createElement("div");
@@ -365,7 +473,52 @@ function addMessage(role,text){
  });
 }
 
+// =====================================
+// BUILD CONVERSATION CONTEXT
+// =====================================
+
+function buildContext(currentMessage){
+
+ const previous = conversationHistory
+  .slice(-20)
+  .map(item => {
+
+   const speaker =
+    item.role === "user" ? "User" : "NEXORA AI";
+
+   return speaker + ": " + item.text;
+
+  })
+  .join("\n\n");
+
+ if(!previous){
+  return currentMessage;
+ }
+
+ return `
+You are NEXORA AI, a helpful and intelligent AI assistant.
+
+The following is the previous conversation.
+Use it to understand context and remember what the user has said.
+
+--- PREVIOUS CONVERSATION ---
+
+${previous}
+
+--- END OF PREVIOUS CONVERSATION ---
+
+The user's latest message is:
+
+${currentMessage}
+
+Respond naturally and use the previous conversation when relevant.
+`;
+}
+
+// =====================================
 // SEND MESSAGE TO GEMINI
+// =====================================
+
 async function sendMessage(){
 
  if(isSending) return;
@@ -378,17 +531,25 @@ async function sendMessage(){
  if(!text) return;
 
  if(currentTool !== "AI Chat"){
-  addMessage("NEXORA AI",
-   "This feature is coming soon. Please select AI Chat.");
+
+  addMessage(
+   "NEXORA AI",
+   "This feature is coming soon. Please select AI Chat."
+  );
+
   return;
  }
 
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("chat").classList.remove("hidden");
+ document.getElementById("welcome")
+  .classList.add("hidden");
+
+ document.getElementById("chat")
+  .classList.remove("hidden");
 
  addMessage("You",text);
 
  input.value = "";
+
  isSending = true;
 
  sendButton.disabled = true;
@@ -396,37 +557,55 @@ async function sendMessage(){
 
  try{
 
+  // Send previous conversation as context.
+  // Compatible with the existing Worker.
+
+  const contextualMessage = buildContext(text);
+
   const response = await fetch(API_URL,{
    method:"POST",
    headers:{
     "Content-Type":"application/json"
    },
    body:JSON.stringify({
-    message:text,
-    history:conversationHistory
+    message:contextualMessage
    })
   });
 
   const data = await response.json();
 
   if(!response.ok){
-   throw new Error(data.error || "AI connection failed.");
+
+   throw new Error(
+    data.error || "AI connection failed."
+   );
   }
 
   if(!data.reply){
-   throw new Error("The AI returned an empty response.");
+
+   throw new Error(
+    "The AI returned an empty response."
+   );
   }
 
   addMessage("NEXORA AI",data.reply);
+
+  // Save both sides of the conversation.
 
   conversationHistory.push(
    {role:"user",text:text},
    {role:"model",text:data.reply}
   );
 
+  // Keep the latest 20 messages.
+
   if(conversationHistory.length > 20){
-   conversationHistory = conversationHistory.slice(-20);
+
+   conversationHistory =
+    conversationHistory.slice(-20);
   }
+
+  saveConversation();
 
  }catch(error){
 
@@ -438,22 +617,32 @@ async function sendMessage(){
  }finally{
 
   isSending = false;
+
   sendButton.disabled = false;
   sendButton.textContent = "↑";
-
  }
 }
 
+// =====================================
 // ENTER TO SEND
+// =====================================
+
 document.getElementById("prompt")
 .addEventListener("keydown",function(e){
 
  if(e.key === "Enter" && !e.shiftKey){
+
   e.preventDefault();
+
   sendMessage();
  }
-
 });
+
+// =====================================
+// INITIALIZE NEXORA AI
+// =====================================
+
+loadConversation();
 
 </script>
 </body>
